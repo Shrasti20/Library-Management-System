@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="icon" type="image/png" href="/frontend/images/stack-of-books.png">
+    <title>Add Book</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- navbar -->
+<div class="navbar">
+    <h2>📚 Library System</h2>
+    <div class="nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="books.html">Books</a>
+        <a href="add_book.html">Add</a>
+        <a href="issue.html">Issue</a>
+        <a href="return.html">Return</a>
+        <a href="history.html">History</a>
+        <button onclick="toggleTheme()" style="width:auto;">🌙</button>
+
+    </div>
+</div>
+
+<!-- Main container -->
+<div class="container">
+<div class="card">
+<h3>➕ Add Book</h3>
+
+<form id="bookForm">
+    <input type="text" id="title" placeholder="Book Title" required>
+    <input type="text" id="author" placeholder="Author" required>
+    <input type="number" id="quantity" placeholder="Quantity" required>
+    <button type="submit">Add Book</button>
+</form>
+
+</div>
+</div>
+
+<script>
+document.getElementById("bookForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const book = {
+        title: document.getElementById("title").value,
+        author: document.getElementById("author").value,
+        quantity: document.getElementById("quantity").value
+    };
+
+    fetch("http://localhost:5000/add-book", {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+        title: title,
+        author: author,
+        quantity: quantity
+    })
+})
+.then(res => res.json())
+.then(data => {
+
+    if (data.success) {
+        showToast(data.message); // ✅ success
+    } else {
+        showToast(data.message, true); // ❌ error
+    }
+
+});
+
+});
+</script>
+
+<div id="toast"></div>
+<script src="script.js"></script>
+
+</body>
+</html>

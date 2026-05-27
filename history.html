@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="icon" type="image/png" href="/frontend/images/stack-of-books.png">
+    <title>Issue History</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Issue History</h2>
+
+<table border="1" id="historyTable">
+    <tr>
+        <th>ID</th>
+        <th>Student</th>
+        <th>Book ID</th>
+        <th>Issue Date</th>
+        <th>Return Date</th>
+        <th>Fine</th>
+    </tr>
+</table>
+<a href="dashboard.html">Dashboard</a>
+
+
+<script>
+fetch("http://localhost:5000/issues")
+.then(res => res.json())
+.then(data => {
+    let table = document.getElementById("historyTable");
+
+    data.forEach(issue => {
+        let row = table.insertRow();
+
+        row.insertCell(0).innerText = issue.issue_id;
+        row.insertCell(1).innerText = issue.student_name;
+        row.insertCell(2).innerText = issue.book_id;
+        row.insertCell(3).innerText = issue.issue_date;
+        row.insertCell(4).innerText = issue.return_date;
+        row.insertCell(5).innerText = issue.fine;
+    });
+});
+</script>
+
+<div id="toast"></div>
+<script src="script.js"></script>
+
+</body>
+</html>

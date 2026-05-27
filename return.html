@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="icon" type="image/png" href="/frontend/images/stack-of-books.png">
+    <title>Return Book</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+<div class="container">
+<div class="card">
+<h3>↩️ Return Book</h3>
+
+<form id="returnForm">
+    <input type="number" id="issueId" placeholder="Issue ID" required>
+    <button type="submit">Return Book</button>
+</form>
+
+</div>
+<a href="dashboard.html">Dashboard</a>
+</div>
+
+
+<script>
+document.getElementById("returnForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const data = {
+        issue_id: document.getElementById("issueId").value
+    };
+
+    fetch("http://localhost:5000/return-book", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+    })
+    .then(res => res.text())
+    .then(msg => showToast(msg));
+});
+</script>
+
+<div id="toast"></div>
+<script src="script.js"></script>
+
+</body>
+</html>

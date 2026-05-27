@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="/frontend/images/stack-of-books.png">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <h2>📚 Library System</h2>
+    <div class="nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="books.html">Books</a>
+        <a href="add_book.html">Add</a>
+        <a href="issue.html">Issue</a>
+        <a href="return.html">Return</a>
+        <a href="history.html">History</a>
+        <button onclick="toggleTheme()" style="width:auto;">🌙</button>
+
+    </div>
+</div>
+
+<div class="container">
+<div class="card">
+    <h3>Dashboard</h3>
+
+   <div class="stats-grid">
+
+    <div class="stat-card">
+        <i class="fa fa-book"></i>
+        <p>Total Books</p>
+        <h2 id="totalBooks">0</h2>
+    </div>
+
+    <div class="stat-card">
+        <i class="fa fa-layer-group"></i>
+        <p>Total Quantity</p>
+        <h2 id="totalQuantity">0</h2>
+    </div>
+
+    <div class="stat-card">
+        <i class="fa fa-check-circle"></i>
+        <p>Available</p>
+        <h2 id="availableBooks">0</h2>
+    </div>
+
+    <div class="stat-card">
+        <i class="fa fa-exchange-alt"></i>
+        <p>Issued</p>
+        <h2 id="issuedBooks">0</h2>
+    </div>
+
+    <div class="stat-card">
+        <i class="fa fa-rupee-sign"></i>
+        <p>Total Fine</p>
+        <h2 id="totalFine">0</h2>
+    </div>
+
+</div>
+    <canvas id="myChart"></canvas>
+</div>
+</div>
+
+<script>
+fetch("http://localhost:5000/stats")
+.then(res => res.json())
+.then(data => {
+
+    console.log(data);
+
+    // Cards update
+    document.getElementById("totalBooks").innerText = data.totalBooks;
+    document.getElementById("totalQuantity").innerText = data.totalQuantity;
+    document.getElementById("availableBooks").innerText = data.availableBooks;
+    document.getElementById("issuedBooks").innerText = data.issuedBooks;
+    document.getElementById("totalFine").innerText = "₹" + data.totalFine;
+
+    // Chart
+    new Chart(document.getElementById("myChart"), {
+        type: 'bar',
+        data: {
+            labels: ['Total Books', 'Available', 'Issued'],
+            datasets: [{
+                label: 'Library Overview',
+                data: [
+                    data.totalBooks,
+                    data.availableBooks,
+                    data.issuedBooks
+                ]
+            }]
+        }
+    });
+
+});
+</script>
+
+
+<div id="toast"></div>
+<script src="script.js"></script>
+
+</body>
+</html>
